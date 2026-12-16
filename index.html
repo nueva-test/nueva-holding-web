@@ -43,7 +43,7 @@
   "url": "https://nueva.co.jp",
   "logo": "https://nueva.co.jp/logo.png",
   "description": "ヌエヴァホールディング株式会社（ヌエヴァ）は、AIの力で誰かの「できる」を増やすプロダクトを開発・運営する企業。英語学習サービス「AIで英語」と会話練習アプリ「ヒトタラ」を提供し、英単語ゲーム「タンバト」を2027年1月にリリース予定。",
-  "sameAs": ["https://aideeigo.com", "https://hitotara.com/", "https://tanbato.com/"],
+  "sameAs": ["https://aideeigo.com", "https://hitotara.com/"],
   "foundingDate": "2026-06",
   "identifier": {
     "@type": "PropertyValue",
@@ -292,7 +292,14 @@
     border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; line-height: 1.4;
   }
   .product-badge--new { background: var(--new); color: #fff; }
-  .product-badge--soon { background: var(--ink); color: #fff; letter-spacing: 0.04em; }
+  .product-soon {
+    position: absolute; left: 50%; bottom: 22px; z-index: 2; transform: translateX(-50%);
+    padding: 8px 22px; border-radius: 999px; border: 3px solid #fff;
+    background: var(--ink); color: #fff; font-size: 15px; font-weight: 800; letter-spacing: 0.04em; white-space: nowrap;
+    box-shadow: 0 8px 20px rgba(11, 23, 43, .25);
+  }
+  .product-card--static:hover { transform: none; box-shadow: none; }
+  .product-card--static .product-desc { margin-bottom: 0; }
   .product-title { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
   .product-title img { width: 60px; height: 60px; border-radius: 14px; box-shadow: 0 4px 12px rgba(11, 23, 43, .14); flex-shrink: 0; }
   .product-title h3 { font-size: clamp(26px, 2.9vw, 38px); font-weight: 800; letter-spacing: 0.02em; }
@@ -418,6 +425,7 @@
   .footer-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: 14px; font-weight: 700; text-decoration: none; }
   .footer-links a:hover { color: var(--blue); }
   .footer-products { display: flex; flex-wrap: wrap; gap: 0 20px; list-style: none; margin-top: 18px; }
+  .footer-products span { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; color: var(--text); }
   .footer-products a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; color: var(--text); text-decoration: none; }
   .footer-products a:hover { color: var(--blue); text-decoration: underline; }
   .copyright { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
@@ -570,7 +578,7 @@
   ・下の <div class="product-item"> ブロックを1つコピーして書き換えるだけで追加できます。
   ・カードの色は style の --card-from / --card-to（背景グラデーション）で指定します。
   ・NEWラベル: data-release="YYYY-MM-DD"（正式リリース日）から data-new-days 日を過ぎると自動で非表示になります。
-  ・リリース予定の製品はバッジを product-badge--soon にします。
+  ・リリース予定の製品は画像側に <p class="product-soon"> を置き、リンクなしの場合は product-card--static を付けます。
   ・1件だけで1行を使う場合は product-item--wide を付けます（偶数件になったら外す）。
   ・アイコン・画面は /assets/ に icon-xxx.webp / screen-xxx.webp を置きます。
 -->
@@ -656,21 +664,17 @@
 
       <!-- タンバト（リリース予定） -->
       <div class="product-item product-item--wide" id="product-tanbato">
-        <article class="product-card" style="--card-from:#FFF9DC; --card-to:#FFEDA6;">
+        <article class="product-card product-card--static" style="--card-from:#FFF9DC; --card-to:#FFEDA6;">
           <div class="product-body">
-            <span class="product-badge product-badge--soon">2027年1月 リリース予定</span>
             <div class="product-title">
               <img src="/assets/icon-tanbato.webp" alt="タンバト アプリアイコン" width="192" height="192" loading="lazy" decoding="async">
               <h3>タンバト</h3>
             </div>
             <p class="product-catch">英単語で、勝負だ。</p>
             <p class="product-desc">中学生・高校生向けの英単語ゲーム。4つのゲームで英単語と英文を学び、友だちとの対戦や協力プレイも楽しめます。iPhone・Android向けに公開を準備しています。</p>
-            <a class="product-cta" href="https://tanbato.com/#play" target="_blank" rel="noopener">
-              詳しく見る<span class="visually-hidden">：タンバト 紹介ページ（新しいタブで開きます）</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-            </a>
           </div>
           <div class="product-visual">
+            <p class="product-soon">2027年1月 リリース予定</p>
             <div class="phone">
               <img src="/assets/screen-tanbato.webp" alt="タンバトのゲーム画面：英単語を落として対戦するゲーム" width="480" height="972" loading="lazy" decoding="async">
             </div>
@@ -854,7 +858,7 @@
     <ul class="footer-products" aria-label="プロダクト">
       <li><a href="https://aideeigo.com/" target="_blank" rel="noopener">AIで英語</a></li>
       <li><a href="https://hitotara.com/" target="_blank" rel="noopener">ヒトタラ</a></li>
-      <li><a href="https://tanbato.com/#play" target="_blank" rel="noopener">タンバト（リリース予定）</a></li>
+      <li><span>タンバト（2027年1月リリース予定）</span></li>
     </ul>
     <p class="copyright">© 2026 ヌエヴァホールディング株式会社. All Rights Reserved.</p>
   </div>
